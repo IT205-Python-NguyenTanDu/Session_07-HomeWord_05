@@ -78,7 +78,8 @@ while True:
             total_count = 0
             valid_count = 0
 
-            print(f"\n{"MÃ SP":<6} | {"XUẤT XỨ":<8} | {"NĂM SX":<7} | {"SERIAL":<7} | TRẠNG THÁI")
+            # Sửa: đổi " → ' cho chuỗi bên trong f-string
+            print(f"\n{'MÃ SP':<6} | {'XUẤT XỨ':<8} | {'NĂM SX':<7} | {'SERIAL':<7} | TRẠNG THÁI")
             print("-" * 60)
 
             for product in products:
@@ -90,15 +91,15 @@ while True:
                 parts = code.split("-")
 
                 if len(parts) != 4:
-                    print(f"{code:<31} | {"Lỗi Định Dạng - Reject"}")
+                    # Sửa: đổi " → ' cho chuỗi bên trong f-string
+                    print(f"{code:<31} | {'Lỗi Định Dạng - Reject'}")
                     continue
 
                 product_type = parts[0]
                 country      = parts[1]
                 year         = parts[2]
                 serial       = parts[3]
-
-                full_year = "20" + year
+                full_year    = "20" + year
 
                 if serial.isdigit():
                     status = "Pass"
